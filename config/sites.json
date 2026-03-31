@@ -1,0 +1,178 @@
+[
+  {
+    "id": "site-1",
+    "url": "https://www.marketresearchforecast.com",
+    "name": "MR Forecast",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-2",
+    "url": "https://www.archivemarketresearch.com",
+    "name": "Archive Market Research",
+    "cron": {
+      "pages": "0 */12 * * *",
+      "form": "0 */12 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 */12 * * *"
+  },
+  {
+    "id": "site-3",
+    "url": "https://www.datainsightsmarket.com",
+    "name": "Data Insights Markets",
+    "cron": {
+      "pages": "0 */12 * * *",
+      "form": "0 */12 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 */12 * * *"
+  },
+  {
+    "id": "site-4",
+    "url": "https://www.promarketreports.com",
+    "name": "Pro Market Reports",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-6",
+    "url": "https://www.marketreportanalytics.com",
+    "name": "Market Report Analytics",
+    "cron": {
+      "pages": "0 */12 * * *",
+      "form": "0 */12 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 */12 * * *"
+  },
+  {
+    "id": "site-7",
+    "url": "https://www.visionarydatareports.com",
+    "name": "Visionary Data Reports",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-8",
+    "url": "https://www.DataMarketView.com",
+    "name": "Data Market View",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-9",
+    "url": "https://www.InsightMarketReports.com",
+    "name": "Insight Market Reports",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-10",
+    "url": "https://www.NexaReports.com",
+    "name": "Nexa Reports",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-11",
+    "url": "https://www.TrueInsightsReports.com",
+    "name": "True Insights Reports",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-12",
+    "url": "https://www.MarketSignalReports.com",
+    "name": "Market Signal Reports",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-13",
+    "url": "https://www.ResearchAxiom.com",
+    "name": "Research Axiom",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-14",
+    "url": "https://MarketDataPoint.com",
+    "name": "Market Data Point",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-15",
+    "url": "https://www.PrecisionMarketView.com",
+    "name": "Precision Market View",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-16",
+    "url": "https://ReportPinnacle.com",
+    "name": "Report Pinnacle",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  },
+  {
+    "id": "site-18",
+    "url": "https://www.datainsightsreports.com",
+    "name": "Data Insights Reports",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
+  }
+]

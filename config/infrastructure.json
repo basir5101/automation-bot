@@ -1,0 +1,23 @@
+[
+  {
+    "id": "backend-server",
+    "name": "Backend Server",
+    "type": "local",
+    "instanceId": "i-0f81d228c79c3008e",
+    "cron": "0 * * * *"
+  },
+  {
+    "id": "ui-server",
+    "name": "UI Server",
+    "type": "ec2",
+    "instanceId": "i-0ad4e2d25c0986a10",
+    "cron": "0 * * * *"
+  },
+  {
+    "id": "db-server",
+    "name": "RDS Database",
+    "type": "rds",
+    "dbIdentifier": "platform1-new-restored",
+    "cron": "0 * * * *"
+  }
+]
