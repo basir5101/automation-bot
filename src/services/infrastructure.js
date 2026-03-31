@@ -18,10 +18,10 @@ async function checkLocalVitals() {
     const usedMemMs = totalMem - freeMem;
     const memPercentage = ((usedMemMs / totalMem) * 100).toFixed(2);
 
-    // Check load averages (1min, 5min, 15min) relative to CPU cores
-    const loadAvg = os.loadavg()[0];
+    // Check load averages (5min to identically match CloudWatch) strictly capped to 100% visually
+    const loadAvg = os.loadavg()[1];
     const cpus = os.cpus().length;
-    const cpuLoadPct = ((loadAvg / cpus) * 100).toFixed(2);
+    const cpuLoadPct = Math.min(100, (loadAvg / cpus) * 100).toFixed(2);
 
     let pm2Info = '';
     let pm2Failed = false;
