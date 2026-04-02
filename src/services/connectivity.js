@@ -61,10 +61,19 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
       try {
         const robotsResponse = await axios.get(robotsUrl, { timeout: 10000, validateStatus: false });
         if (robotsResponse.status === 200) {
-          result.robots.passed = true; // For now simply asserting it's accessible and 200 OK
+          const robotsText = robotsResponse.data;
+          // Dynamically check using regex to allow for whitespace variations
+          const sitemapRegex = new RegExp(`Sitemap:\\s*${hostUrl}/sitemap\\.xml`, 'i');
+
+          if (robotsText && typeof robotsText === 'string' && sitemapRegex.test(robotsText)) {
+            result.robots.passed = true;
+          } else {
+            result.robots.error = `Missing or incorrect Sitemap declaration natively in robots.txt`;
+            result.robots.passed = false;
+          }
         } else if (robotsResponse.status === 404) {
-          // Technically missing robots.txt is fine, but for an SEO pulse we might expect it to exist
-          result.robots.passed = true;
+          result.robots.error = `robots.txt missing (HTTP 404)`;
+          result.robots.passed = false;
         } else {
           result.robots.error = `HTTP ${robotsResponse.status}`;
         }
@@ -80,7 +89,29 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
       try {
         const sitemapResponse = await axios.get(sitemapUrl, { timeout: 10000, validateStatus: false });
         if (sitemapResponse.status === 200) {
-          result.sitemap.passed = true;
+          const sitemapText = typeof sitemapResponse.data === 'string' ? sitemapResponse.data : JSON.stringify(sitemapResponse.data);
+
+          const requiredSubmaps = [
+            `${hostUrl}/static/sitemap.xml`,
+            `${hostUrl}/industries/sitemap.xml`,
+            `${hostUrl}/reports/sitemap/0.xml`
+          ];
+
+          const missingSitemaps = [];
+
+          requiredSubmaps.forEach(url => {
+            // Securely evaluate if the precise `<loc>` tag structurally encodes the sub-sitemap dynamically
+            if (!sitemapText.includes(`<loc>${url}</loc>`)) {
+              missingSitemaps.push(new URL(url).pathname); // Extracting just path for cleaner Slack printout
+            }
+          });
+
+          if (missingSitemaps.length === 0) {
+            result.sitemap.passed = true;
+          } else {
+            result.sitemap.passed = false;
+            result.sitemap.error = `Missing ` < loc > ` architecture sequentially for: ${missingSitemaps.join(', ')}`;
+          }
         } else {
           result.sitemap.error = `HTTP ${sitemapResponse.status}`;
         }

@@ -4,6 +4,7 @@ const { generateGreenLightBlock, generateRedLightBlock } = require('../../config
 
 const token = process.env.SLACK_BOT_TOKEN;
 const channelId = process.env.SLACK_CHANNEL_ID;
+const failChannelId = process.env.SLACK_CHANNEL_ID_FAIL || channelId;
 
 let slackClient = null;
 if (token) {
@@ -18,8 +19,10 @@ if (token) {
  * @param {Array} systemMetrics - Telemetry string array recording underlying structure raw outputs.
  */
 async function sendNotification(errors, siteCount, systemMetrics = []) {
-  if (!slackClient || !channelId) {
-    logger.warn('Slack API not configured. Skipping notification.');
+  const targetChannelId = errors.length === 0 ? channelId : failChannelId;
+
+  if (!slackClient || !targetChannelId) {
+    logger.warn(`Slack API not configured. Skipping notification. (Token Loaded: ${!!slackClient} | Target Channel: ${targetChannelId || 'MISSING'})`);
     return;
   }
 
@@ -32,7 +35,7 @@ async function sendNotification(errors, siteCount, systemMetrics = []) {
 
   try {
     await slackClient.chat.postMessage({
-      channel: channelId,
+      channel: targetChannelId,
       blocks: blocks,
       text: errors.length === 0 ? "All systems green" : "System Alert: Issues detected"
     });
