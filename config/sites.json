@@ -133,7 +133,7 @@
   },
   {
     "id": "site-14",
-    "url": "https://MarketDataPoint.com",
+    "url": "https://www.MarketDataPoint.com",
     "name": "Market Data Point",
     "cron": {
       "pages": "0 0 * * *",

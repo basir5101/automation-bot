@@ -18,7 +18,7 @@ async function checkUserExperience(siteInfo) {
 
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: false });
     const context = await browser.newContext();
     const page = await context.newPage();
 
@@ -36,7 +36,7 @@ async function checkUserExperience(siteInfo) {
       try {
         logger.info(`[User Check] Navigating to form: ${targetFormUrl}`);
         await page.goto(targetFormUrl, { waitUntil: "load", timeout: 30000 });
-
+        await page.waitForTimeout(1000);
         // Fill out Data Insights Report form fields if they exist, otherwise fallback cleanly
 
         // Use more generic filling or fallback
@@ -78,8 +78,6 @@ async function checkUserExperience(siteInfo) {
         }
         await fillIfExists('input[name="captcha"]', captchaCode);
 
-
-
         // Submit using specific lead button or configured submit button
         const submitSelector = 'button[name="lead"]';
         await page.waitForSelector(submitSelector, {
@@ -87,7 +85,7 @@ async function checkUserExperience(siteInfo) {
           timeout: 5000,
         });
 
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(1000);
 
         logger.info(`[User Check] Clicking submit button: ${submitSelector}`);
         // 2. Log if the button is disabled before clicking
@@ -121,10 +119,14 @@ async function checkUserExperience(siteInfo) {
           // Playwright natively supports waiting for explicit URL globs spanning multiple redirects
           await page.waitForURL("**/thank-you", { timeout: 15000 });
           result.form.passed = true;
-          logger.info(`[User Check] Form submission successful (Redirected to Thank You page).`);
+          logger.info(
+            `[User Check] Form submission successful (Redirected to Thank You page).`,
+          );
         } catch (e) {
           result.form.error = `Did not redirect to /thank-you page after submission.`;
-          logger.error(`[User Check] Submitting form timeout or error: ${e.message}`);
+          logger.error(
+            `[User Check] Submitting form timeout or error: ${e.message}`,
+          );
         }
       } catch (err) {
         result.form.error = `Form submission failed: ${err.message}`;
