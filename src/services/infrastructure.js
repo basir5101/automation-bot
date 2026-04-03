@@ -79,15 +79,21 @@ async function checkLocalVitals() {
       // Gracefully skip disk checking if unsupported inherently by the base OS (e.g Windows without terminal)
     }
 
-    const isFailed = (memPercentage >= 90) || (cpuLoadPct >= 90) || (diskPct !== null && diskPct >= 90) || pm2Failed;
+    const isFailed = (memPercentage >= 90) || (memPercentage < 5) 
+                   || (cpuLoadPct >= 90) || (cpuLoadPct < 5) 
+                   || (diskPct !== null && diskPct >= 90) 
+                   || pm2Failed || (totalRestarts > 10);
 
     let errorString = null;
     if (isFailed) {
       const errs = [];
       if (memPercentage >= 90) errs.push(`Critical Memory Usage: ${memPercentage}%`);
+      if (memPercentage < 5) errs.push(`Low Memory Starvation: ${memPercentage}%`);
       if (cpuLoadPct >= 90) errs.push(`Critical CPU Load: ${cpuLoadPct}%`);
+      if (cpuLoadPct < 5) errs.push(`Low CPU Activity: ${cpuLoadPct}%`);
       if (diskPct !== null && diskPct >= 90) errs.push(`Critical Disk Storage Full: ${diskPct}%`);
       if (pm2Failed) errs.push(pm2ErrorMsg);
+      if (totalRestarts > 10) errs.push(`High PM2 Restarts: ${totalRestarts}`);
       errorString = errs.join('; ');
     }
 
@@ -258,27 +264,40 @@ async function checkCloudWatch(type, identifier) {
       }
     }
 
-    let isFailed = cpuAvg >= 90;
+    let isFailed = cpuAvg >= 90 || cpuAvg < 5;
     let errorString = null;
     if (cpuAvg >= 90) errorString = `Critical CPU Capacity Overflow: ${cpuAvg}%`;
+    if (cpuAvg < 5) errorString = `Low CPU Activity: ${cpuAvg}%`;
 
     // Fail if EC2 specifically crosses 90% RAM
-    if (type === 'ec2' && memAvg !== null && Number(memAvg) >= 90) {
-      isFailed = true;
-      if (errorString) errorString += `; Critical Memory Overflow: ${memAvg}%`;
-      else errorString = `Critical Memory Overflow: ${memAvg}%`;
+    if (type === 'ec2' && memAvg !== null) {
+      if (Number(memAvg) >= 90) {
+        isFailed = true;
+        errorString = (errorString ? errorString + '; ' : '') + `Critical Memory Overflow: ${memAvg}%`;
+      } else if (Number(memAvg) < 5) {
+        isFailed = true;
+        errorString = (errorString ? errorString + '; ' : '') + `Low Memory Starvation: ${memAvg}%`;
+      }
     }
 
     if (type === 'ec2' && diskAvg !== null && Number(diskAvg) >= 90) {
       isFailed = true;
-      if (errorString) errorString += `; Critical Disk Full: ${diskAvg}%`;
-      else errorString = `Critical Disk Full: ${diskAvg}%`;
+      errorString = (errorString ? errorString + '; ' : '') + `Critical Disk Full: ${diskAvg}%`;
     }
 
     if (type === 'ec2' && pm2OfflineApps !== null && pm2OfflineApps > 0) {
       isFailed = true;
-      if (errorString) errorString += `; Critical Custom PM2 Apps Offline: ${pm2OfflineApps}`;
-      else errorString = `Critical Custom PM2 Apps Offline: ${pm2OfflineApps}`;
+      errorString = (errorString ? errorString + '; ' : '') + `Critical Custom PM2 Apps Offline: ${pm2OfflineApps}`;
+    }
+
+    if (type === 'ec2' && pm2TotalRestarts !== null && pm2TotalRestarts > 10) {
+      isFailed = true;
+      errorString = (errorString ? errorString + '; ' : '') + `High PM2 Restarts: ${pm2TotalRestarts}`;
+    }
+
+    if (type === 'rds' && dbConnectionsAvg !== null && dbConnectionsAvg < 5) {
+      isFailed = true;
+      errorString = (errorString ? errorString + '; ' : '') + `Low DB Connections: ${dbConnectionsAvg}`;
     }
 
     return {
