@@ -26,6 +26,7 @@ async function checkLocalVitals() {
     let pm2Info = '';
     let pm2Failed = false;
     let pm2ErrorMsg = null;
+    let totalRestarts = 0;
 
     try {
       // Execute PM2 json list to track background daemon vitals securely
@@ -35,7 +36,6 @@ async function checkLocalVitals() {
       console.log("apps", apps)
 
       let offlineCount = 0;
-      let totalRestarts = 0;
       let appNamesOffline = [];
 
       apps.forEach(app => {
