@@ -3,6 +3,7 @@
     "id": "site-1",
     "url": "https://www.marketresearchforecast.com",
     "name": "MR Forecast",
+    "zoneId": "4d1258a9e0d0c08269aadde1978f31a1",
     "cron": {
       "pages": "0 0 * * *",
       "form": "0 0 * * *",
@@ -14,6 +15,7 @@
     "id": "site-2",
     "url": "https://www.archivemarketresearch.com",
     "name": "Archive Market Research",
+    "zoneId": "69c7a9c75d9d747ee069072ae87001d6",
     "cron": {
       "pages": "0 */12 * * *",
       "form": "0 */12 * * *",
@@ -25,6 +27,7 @@
     "id": "site-3",
     "url": "https://www.datainsightsmarket.com",
     "name": "Data Insights Markets",
+    "zoneId": "4d1258a9e0d0c08269aadde1978f31a1",
     "cron": {
       "pages": "0 */12 * * *",
       "form": "0 */12 * * *",
@@ -36,6 +39,7 @@
     "id": "site-4",
     "url": "https://www.promarketreports.com",
     "name": "Pro Market Reports",
+    "zoneId": "ac3c40f244b9db31fdc83db4c0b7c8c6",
     "cron": {
       "pages": "0 0 * * *",
       "form": "0 0 * * *",
@@ -47,6 +51,7 @@
     "id": "site-6",
     "url": "https://www.marketreportanalytics.com",
     "name": "Market Report Analytics",
+    "zoneId": "c7b7509f745269d2912482686108aae9",
     "cron": {
       "pages": "0 */12 * * *",
       "form": "0 */12 * * *",
@@ -168,6 +173,7 @@
     "id": "site-18",
     "url": "https://www.datainsightsreports.com",
     "name": "Data Insights Reports",
+    "zoneId": "6ffff652d108b69e0c159adf008cc13b",
     "cron": {
       "pages": "0 0 * * *",
       "form": "0 0 * * *",

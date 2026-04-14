@@ -2,7 +2,7 @@
  * Generates Slack Block Kit structures for test results.
  */
 
-function generateGreenLightBlock(siteCount, systemMetrics = []) {
+function generateGreenLightBlock(siteCount, systemMetrics = [], cfMetrics = []) {
   const blocks = [
     {
       "type": "header",
@@ -31,10 +31,33 @@ function generateGreenLightBlock(siteCount, systemMetrics = []) {
     });
   }
 
+  if (cfMetrics.length > 0) {
+    blocks.push({
+      "type": "divider"
+    });
+    blocks.push({
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "📊 Cloudflare Daily Traffic Report",
+        "emoji": true
+      }
+    });
+    cfMetrics.forEach(metric => {
+       blocks.push({
+         "type": "section",
+         "text": {
+           "type": "mrkdwn",
+           "text": metric
+         }
+       });
+    });
+  }
+
   return blocks;
 }
 
-function generateRedLightBlock(errors, siteCount, systemMetrics = []) {
+function generateRedLightBlock(errors, siteCount, systemMetrics = [], cfMetrics = []) {
   const blocks = [
     {
       "type": "header",
@@ -81,6 +104,29 @@ function generateRedLightBlock(errors, siteCount, systemMetrics = []) {
       }
     });
   });
+
+  if (cfMetrics.length > 0) {
+    blocks.push({
+      "type": "divider"
+    });
+    blocks.push({
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "📊 Cloudflare Daily Traffic Report",
+        "emoji": true
+      }
+    });
+    cfMetrics.forEach(metric => {
+       blocks.push({
+         "type": "section",
+         "text": {
+           "type": "mrkdwn",
+           "text": metric
+         }
+       });
+    });
+  }
 
   return blocks;
 }

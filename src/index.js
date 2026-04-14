@@ -36,6 +36,7 @@ async function executeChecks(overrides, isAutomated) {
 
     const errors = [];
     const systemMetrics = [];
+    const cfMetrics = [];
 
     // --- PHASE 1: EC2 & RDS Infrastructure Hardware Checks ---
     for (const node of infrastructureNodes) {
@@ -123,6 +124,18 @@ async function executeChecks(overrides, isAutomated) {
         site.sampleReportUrl = pulseResult.sampleReport.urlChecked;
       }
 
+      // Check Cloudflare Traffic Metrics
+      if ((runConfig.pages || runConfig.seo || runConfig.form) && site.zoneId) {
+        logger.info(`Running Cloudflare Traffic Analysis for ${site.url}...`);
+        const { analyseTraffic } = require('./services/cloudflare');
+        const cfResult = await analyseTraffic(site.zoneId, site.name);
+        if (!cfResult.passed) {
+          errors.push({ url: site.url, message: `Cloudflare Check Failed: ${cfResult.error}` });
+        } else if (cfResult.report) {
+          cfMetrics.push(cfResult.report);
+        }
+      }
+
       // 3. User Check (Playwright)
       if (runConfig.form) {
         logger.info(`Running User Check for ${site.url}...`);
@@ -151,7 +164,7 @@ async function executeChecks(overrides, isAutomated) {
         logger.error(`Detected ${errors.length} issues during checks:`);
         errors.forEach((e) => logger.error(` - ${e.url ? e.url + ": " : ""}${e.message}`));
       }
-      await sendNotification(errors, sites.length, systemMetrics);
+      await sendNotification(errors, sites.length, systemMetrics, cfMetrics);
     }
 
   } catch (err) {

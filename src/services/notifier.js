@@ -17,8 +17,9 @@ if (token) {
  * @param {Array} errors - Array of error objects. Empty if all passed.
  * @param {number} siteCount - Total number of sites checked
  * @param {Array} systemMetrics - Telemetry string array recording underlying structure raw outputs.
+ * @param {Array} cfMetrics - Cloudflare traffic metrics strings
  */
-async function sendNotification(errors, siteCount, systemMetrics = []) {
+async function sendNotification(errors, siteCount, systemMetrics = [], cfMetrics = []) {
   const targetChannelId = errors.length === 0 ? channelId : failChannelId;
 
   if (!slackClient || !targetChannelId) {
@@ -28,9 +29,9 @@ async function sendNotification(errors, siteCount, systemMetrics = []) {
 
   let blocks;
   if (errors.length === 0) {
-    blocks = generateGreenLightBlock(siteCount, systemMetrics);
+    blocks = generateGreenLightBlock(siteCount, systemMetrics, cfMetrics);
   } else {
-    blocks = generateRedLightBlock(errors, siteCount, systemMetrics);
+    blocks = generateRedLightBlock(errors, siteCount, systemMetrics, cfMetrics);
   }
 
   try {

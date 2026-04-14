@@ -35,6 +35,9 @@ async function checkUserExperience(siteInfo) {
     if (targetFormUrl) {
       try {
         logger.info(`[User Check] Navigating to form: ${targetFormUrl}`);
+        await page.setExtraHTTPHeaders({
+          'Referer': siteInfo.url
+        });
         await page.goto(targetFormUrl, { waitUntil: "load", timeout: 30000 });
         await page.waitForTimeout(1000);
         // Fill out Data Insights Report form fields if they exist, otherwise fallback cleanly
