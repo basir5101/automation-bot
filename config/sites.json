@@ -180,5 +180,17 @@
       "seo": "0 0 */5 * *"
     },
     "check": "0 0 * * *"
+  },
+  {
+    "id": "site-19",
+    "url": "https://www.marketlensiq.com",
+    "name": "Market Lens IQ",
+    "zoneId": "156acc43c3afe64dd1e6648f44f692b7",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
   }
 ]

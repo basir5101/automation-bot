@@ -37,7 +37,8 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
       response = await axios.get(baseUrl, {
         timeout: 15000,
         validateStatus: false,
-        headers: { 'Referer': hostUrl }
+        headers: { 'Referer': hostUrl },
+        beforeRedirect: (options) => { options.headers.Referer = hostUrl; }
       });
       result.homepage.status = response.status;
       if (response.status === 200) {
@@ -60,7 +61,7 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
       const robotsUrl = `${hostUrl}/robots.txt`;
       logger.info(`[Pulse] Checking robots.txt: ${robotsUrl}`);
       try {
-        const robotsResponse = await axios.get(robotsUrl, { timeout: 10000, validateStatus: false, headers: { 'Referer': hostUrl } });
+        const robotsResponse = await axios.get(robotsUrl, { timeout: 10000, validateStatus: false, headers: { 'Referer': hostUrl }, beforeRedirect: (options) => { options.headers.Referer = hostUrl; } });
         if (robotsResponse.status === 200) {
           const robotsText = robotsResponse.data;
           // Dynamically check using regex to allow for whitespace variations
@@ -88,7 +89,7 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
       const sitemapUrl = `${hostUrl}/sitemap.xml`;
       logger.info(`[Pulse] Checking sitemap.xml: ${sitemapUrl}`);
       try {
-        const sitemapResponse = await axios.get(sitemapUrl, { timeout: 10000, validateStatus: false, headers: { 'Referer': hostUrl } });
+        const sitemapResponse = await axios.get(sitemapUrl, { timeout: 10000, validateStatus: false, headers: { 'Referer': hostUrl }, beforeRedirect: (options) => { options.headers.Referer = hostUrl; } });
         if (sitemapResponse.status === 200) {
           const sitemapText = typeof sitemapResponse.data === 'string' ? sitemapResponse.data : JSON.stringify(sitemapResponse.data);
 
@@ -125,7 +126,7 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
     const industriesUrl = `${hostUrl}/industries`;
     logger.info(`[Pulse] Checking industries page: ${industriesUrl}`);
     try {
-      const indResponse = await axios.get(industriesUrl, { timeout: 15000, validateStatus: false, headers: { 'Referer': hostUrl } });
+      const indResponse = await axios.get(industriesUrl, { timeout: 15000, validateStatus: false, headers: { 'Referer': hostUrl }, beforeRedirect: (options) => { options.headers.Referer = hostUrl; } });
       if (indResponse.status === 200) {
         const $ = cheerio.load(indResponse.data);
         // Look for any link starting with /reports/ since the h2 wrapper might not be present or rendered
@@ -153,7 +154,7 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
         result.reportSchema.urlChecked = reportUrl;
 
         logger.info(`[Pulse] Checking parsed report URL for Schema: ${reportUrl}`);
-        const reportResponse = await axios.get(reportUrl, { timeout: 15000, validateStatus: false, headers: { 'Referer': hostUrl } });
+        const reportResponse = await axios.get(reportUrl, { timeout: 15000, validateStatus: false, headers: { 'Referer': hostUrl }, beforeRedirect: (options) => { options.headers.Referer = hostUrl; } });
         if (reportResponse.status === 200) {
           const rawData = reportResponse.data;
 
@@ -184,7 +185,7 @@ async function checkConnectivity(baseUrl, runConfig = { pages: true, seo: true, 
                 result.sampleReport.urlChecked = sampleUrl;
 
                 logger.info(`[Pulse] Checking sample report page: ${sampleUrl}`);
-                const sampleResponse = await axios.get(sampleUrl, { timeout: 15000, validateStatus: false, headers: { 'Referer': hostUrl } });
+                const sampleResponse = await axios.get(sampleUrl, { timeout: 15000, validateStatus: false, headers: { 'Referer': hostUrl }, beforeRedirect: (options) => { options.headers.Referer = hostUrl; } });
                 if (sampleResponse.status === 200) {
                   result.sampleReport.passed = true;
                 } else {

@@ -102,6 +102,8 @@ async function analyseTraffic(zoneId, siteName) {
 
     let totalReq = 0, totalPv = 0, totalCached = 0, totalBytes = 0, totalThreats = 0;
     let humanPv = 0, botPv = 0, unknownPv = 0;
+    const humanSources = {};
+    const botSources = {};
 
     groups.forEach(g => {
       totalReq += g.sum.requests || 0;
@@ -117,13 +119,26 @@ async function analyseTraffic(zoneId, siteName) {
 
         if (botStatus === true) {
           botPv += views;
+          botSources[uaBrowserFamily] = (botSources[uaBrowserFamily] || 0) + views;
         } else if (botStatus === false) {
           humanPv += views;
+          humanSources[uaBrowserFamily] = (humanSources[uaBrowserFamily] || 0) + views;
         } else {
           unknownPv += views;
         }
       });
     });
+
+    const getTopSources = (sourcesMap) => {
+        return Object.entries(sourcesMap)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5)
+            .map(([source, views]) => `${source}: ${fmt(views)}`)
+            .join(' | ');
+    };
+
+    const topHumans = getTopSources(humanSources);
+    const topBots = getTopSources(botSources);
 
     const reportLines = [
       `*Cloudflare Traffic: ${siteName}* (Last ${DAYS_BACK == 1 ? '24 Hours' : DAYS_BACK + ' Days'})`,
@@ -131,6 +146,13 @@ async function analyseTraffic(zoneId, siteName) {
       `• *Cache:* ${fmt(totalCached)} (${pct(totalCached, totalReq)}) | *Data:* ${formatBytes(totalBytes)} | *Threats:* ${fmt(totalThreats)}`,
       `• *Traffic Source:* Human: ${fmt(humanPv)} (${pct(humanPv, totalPv)}) | Bot: ${fmt(botPv)} (${pct(botPv, totalPv)}) | Unknown: ${fmt(unknownPv)} (${pct(unknownPv, totalPv)})`
     ];
+
+    if (topHumans) {
+      reportLines.push(`• *Top Human Sources:* ${topHumans}`);
+    }
+    if (topBots) {
+      reportLines.push(`• *Top Bot Sources:* ${topBots}`);
+    }
 
     return { passed: true, report: reportLines.join("\n") };
 
