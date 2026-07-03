@@ -192,5 +192,17 @@
       "seo": "0 0 */5 * *"
     },
     "check": "0 0 * * *"
+  },
+  {
+    "id": "site-20",
+    "url": "https://www.sectordatainsights.com",
+    "name": "Sector Data Insights",
+    "zoneId": "b2ce71b92319fe4372218c02cae5fb4d",
+    "cron": {
+      "pages": "0 0 * * *",
+      "form": "0 0 * * *",
+      "seo": "0 0 */5 * *"
+    },
+    "check": "0 0 * * *"
   }
 ]
